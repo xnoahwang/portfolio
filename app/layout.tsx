@@ -7,18 +7,22 @@ import { Rail } from "@/components/Rail";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Xujun (Noah) Wang — Junior software developer",
+  title: "Xujun (Noah) Wang | Junior software developer",
   description:
-    "Portfolio of Xujun (Noah) Wang, a junior software developer in Calgary. School Maps, EcoSphere, cursor-prime, and SharkRoom.",
+    "Portfolio of Xujun (Noah) Wang, a junior software developer in Calgary. Calgary School Map, EcoSphere, cursor-prime, SharkRoom, and a voice-controlled drone command system.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Xujun (Noah) Wang — Junior software developer",
+    title: "Xujun (Noah) Wang | Junior software developer",
     description: "Projects and resume for a junior software developer in Calgary.",
     url: "/",
     type: "website",

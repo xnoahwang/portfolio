@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
+import { ContactIcons } from "./ContactIcons";
 
 const links = [
   { id: "about", label: "About" },
@@ -97,12 +98,7 @@ export function Rail() {
       </nav>
       <div className="rail-meta">
         <p className="rail-place">{profile.location}</p>
-        <div className="rail-links">
-          <a href={profile.whatsapp}>WhatsApp</a>
-          <a href={profile.linkedin}>LinkedIn</a>
-          <a href={profile.github}>GitHub</a>
-        </div>
-        <span className="rail-email">{profile.email}</span>
+        <ContactIcons />
       </div>
     </header>
   );

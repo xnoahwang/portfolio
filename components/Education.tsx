@@ -1,7 +1,8 @@
 /** Diploma, languages, LinkedIn, and the full-resume download. */
 
+import Image from "next/image";
 import { profile } from "@/content/profile";
-import { MediaSlot } from "./MediaSlot";
+import diploma from "@/assets/diploma.png";
 
 export function Education() {
   return (
@@ -15,7 +16,7 @@ export function Education() {
           <p className="body">
             {profile.education.dates} · {profile.education.gpa}
           </p>
-          <MediaSlot src={profile.diplomaImage} alt="Diploma scan" label="Diploma scan" />
+          <Image className="shot" src={diploma} alt="Diploma scan" />
         </div>
         <div className="card">
           <p className="eyebrow">Languages</p>
@@ -29,10 +30,16 @@ export function Education() {
           </ul>
         </div>
         <div className="row">
-          <a className="pill" href={profile.linkedin}>
+          <a className="pill" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
-          <a className="pill" href={profile.resumePdf} download>
+          <a
+            className="pill"
+            href={profile.resumePdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+          >
             Download full resume
           </a>
         </div>

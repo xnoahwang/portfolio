@@ -1,4 +1,4 @@
-/** The four featured projects, in the order Noah asked for. */
+/** The five featured projects, in the order Noah asked for. */
 
 import { projects } from "@/content/projects";
 import { ProjectCard } from "./ProjectCard";
