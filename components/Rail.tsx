@@ -95,6 +95,30 @@ export function Rail() {
             {link.label}
           </a>
         ))}
+        <a
+          className="rail-resume"
+          href={profile.resumePdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open resume (PDF)"
+        >
+          Resume
+          <svg
+            className="rail-resume-icon"
+            viewBox="0 0 24 24"
+            width="12"
+            height="12"
+            aria-hidden="true"
+            focusable="false"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
       </nav>
       <div className="rail-meta">
         <p className="rail-place">{profile.location}</p>

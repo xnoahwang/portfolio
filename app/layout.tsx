@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Rail } from "@/components/Rail";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-sans" });
@@ -12,8 +13,6 @@ const mono = JetBrains_Mono({
   weight: ["400", "500"],
   variable: "--font-mono",
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

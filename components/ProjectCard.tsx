@@ -1,8 +1,12 @@
-/** One project card in STAR order, plus the hard part. Extra actions fold under "More detail". */
+/** One project card: role, STAR fields, and the hard part, each as a labelled Field. Extra actions fold under "More detail". */
 
 import { existsSync } from "node:fs";
 import path from "node:path";
 import type { Project } from "@/content/projects";
+import type { Segment } from "@/content/profile";
+import { Field } from "./Field";
+import { Flow } from "./Flow";
+import { RealTurn } from "./RealTurn";
 import { Rich } from "./Rich";
 import { Walkthrough } from "./Walkthrough";
 
@@ -12,6 +16,18 @@ const VISIBLE_ACTIONS = 3;
 /** Runs at build time (static export). Without the file, the drawer shows a placeholder instead of a player. */
 function hasFile(src: string) {
   return existsSync(path.join(process.cwd(), "public", src));
+}
+
+function Points({ items }: { items: Segment[][] }) {
+  return (
+    <ul className="points">
+      {items.map((item, index) => (
+        <li key={index}>
+          <Rich parts={item} />
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -24,66 +40,53 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="meta">{project.eyebrow}</p>
         <h3>{project.title}</h3>
         <p className="body tagline">{project.tagline}</p>
-        <p className="role">
-          <span className="mono label">My role</span> {project.role}
-        </p>
       </header>
-      <p className="body">
-        <span className="mono label">Situation</span> <Rich parts={project.situation} />
-      </p>
-      <p className="body">
-        <span className="mono label">Task</span> <Rich parts={project.task} />
-      </p>
-      <div>
-        <p className="mono label">Action</p>
-        <ul className="points">
-          {shown.map((item, index) => (
-            <li key={index}>
-              <Rich parts={item} />
-            </li>
-          ))}
-        </ul>
+      <Field label="My role" level={4}>
+        <p className="body">{project.role}</p>
+      </Field>
+      <Field label="Situation" level={4}>
+        <p className="body">
+          <Rich parts={project.situation} />
+        </p>
+      </Field>
+      <Field label="Task" level={4}>
+        <p className="body">
+          <Rich parts={project.task} />
+        </p>
+      </Field>
+      <Field label="Action" level={4}>
+        <Points items={shown} />
         {folded.length > 0 ? (
           <details className="more">
             <summary className="mono">More detail</summary>
-            <ul className="points">
-              {folded.map((item, index) => (
-                <li key={index}>
-                  <Rich parts={item} />
-                </li>
-              ))}
-            </ul>
+            <Points items={folded} />
           </details>
         ) : null}
-      </div>
-      <div className="callout">
-        <p className="mono label">Hard part</p>
+      </Field>
+      <Field label="Hard part" level={4} className="callout">
         <p className="body">
           <Rich parts={project.hardPart.problem} />
         </p>
-        <p className="body">
-          <span className="mono label">Options</span> <Rich parts={project.hardPart.options} />
-        </p>
-        <p className="body">
-          <span className="mono label">Chose</span> <Rich parts={project.hardPart.choice} />
-        </p>
-      </div>
-      <div>
-        <p className="mono label">Result</p>
-        <ul className="points">
-          {project.results.map((item, index) => (
-            <li key={index}>
-              <Rich parts={item} />
-            </li>
-          ))}
-        </ul>
-      </div>
+        <Field label="Options" level={5}>
+          <p className="body">
+            <Rich parts={project.hardPart.options} />
+          </p>
+        </Field>
+        <Field label="Chose" level={5}>
+          <p className="body">
+            <Rich parts={project.hardPart.choice} />
+          </p>
+        </Field>
+      </Field>
+      <Field label="Result" level={4}>
+        <Points items={project.results} />
+      </Field>
       <ul className="tags">
         {project.stack.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
-      {project.code ? <pre className="code">{project.code}</pre> : null}
+      {project.flow ? <Flow steps={project.flow} /> : null}
       <div className="row">
         <Walkthrough
           title={project.title}
@@ -91,6 +94,7 @@ export function ProjectCard({ project }: { project: Project }) {
           hasVideo={hasVideo}
           transcript={project.video.transcript}
         />
+        {project.realTurn ? <RealTurn turn={project.realTurn} /> : null}
         {project.links.map((link) => (
           <a
             key={link.href}

@@ -1,14 +1,11 @@
 /** Project cards. One record is the only copy for the card, the drawer, and the transcript. */
 
 import type { Segment } from "./profile";
+import { realTurn, type RealTurn } from "./realTurn";
+import { s } from "./segments";
 
-/** Turns "plain **bold** plain" into segments, so the copy below reads like prose. */
-function s(text: string): Segment[] {
-  return text
-    .split("**")
-    .map((part, index) => (index % 2 === 1 ? { text: part, strong: true } : { text: part }))
-    .filter((part) => part.text.length > 0);
-}
+/** One step of a turn, as shown in the card's flow strip. */
+export type FlowStep = { step: string; caption: string };
 
 export type Project = {
   id: string;
@@ -27,7 +24,10 @@ export type Project = {
   stack: string[];
   links: { label: string; href: string }[];
   video: { src: string; transcript: string };
-  code?: string;
+  /** Prompt to delta report at a glance, shown where a code sample would go. */
+  flow?: FlowStep[];
+  /** Opens the "See a real turn" drawer. */
+  realTurn?: RealTurn;
 };
 
 export const projects: Project[] = [
@@ -46,7 +46,7 @@ export const projects: Project[] = [
     ),
     actions: [
       s(
-        "**Ranked on the right test.** Three lists: elementary and junior high by Alberta PAT (Grades 6 and 9), high school by diploma exam, so a high school is never scored on a test it doesn't write.",
+        "**Ranked on the right test.** Three lists: elementary and junior high by Alberta PAT (Grades 6 and 9), high school by diploma exam, so a high school is never scored on a test it doesn’t write.",
       ),
       s(
         "**Python data pipeline.** Joins Open Calgary and Alberta Education data into prebuilt JSON/GeoJSON, parses community-profile PDFs, and reads CBE survey tables with OCR.",
@@ -58,12 +58,12 @@ export const projects: Project[] = [
         "**Zones on demand.** The Leaflet map loads CBE attendance and walk zones only when a school is picked. A school with no published zone outlines its community and says so.",
       ),
       s(
-        "**Smooth zoom.** Leaflet's default wheel zoom reset the view on every notch and flashed the basemap. I wrote a wheel handler that scales the picture already on screen, allows fractional zoom levels, and settles about 280 ms after scrolling stops, then saved the fix as a project rule for the AI agent.",
+        "**Smooth zoom.** Leaflet’s default wheel zoom reset the view on every notch and flashed the basemap. I wrote a wheel handler that scales the picture already on screen, allows fractional zoom levels, and settles about 280 ms after scrolling stops, then saved the fix as a project rule for the AI agent.",
       ),
     ],
     hardPart: {
       problem: s(
-        "Public data is messy: school names don't match across files, and OCR misreads survey tables. **A list that looks complete can be quietly wrong.**",
+        "Public data is messy: school names don’t match across files, and OCR misreads survey tables. **A list that looks complete can be quietly wrong.**",
       ),
       options: s(
         "Fill the gaps with zeros or fuzzy guesses so every school gets a rank, or show the gap.",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
       "Energy, water, and carbon dashboards with forecasts and a plain-English AI analyst, built on 7+ years of building sensor data.",
     role: "Key Developer & Technical Architect",
     situation: s(
-      "SAIT's Green Building Technology Access Centre (GBTAC) had **7+ years** of electricity, water, thermal, and gas readings spread across a **900+ table database**, with no simple way to monitor or forecast from it.",
+      "SAIT’s Green Building Technology Access Centre (GBTAC) had **7+ years** of electricity, water, thermal, and gas readings spread across a **900+ table database**, with no simple way to monitor or forecast from it.",
     ),
     task: s(
       "Lead the full-stack build, and make the numbers fast and trustworthy enough for GBTAC staff to run on their own machines.",
@@ -119,10 +119,10 @@ export const projects: Project[] = [
         "**An API built for shared use.** A layered Node/Express REST API with a connection-pool fallback, input validation, TTL caching, rate limiting (200 requests/minute), and role-based access control per module, which I wrote. Jest/Supertest security tests cover it.",
       ),
       s(
-        "**AI Analyst that never sees the data.** Users ask in plain English and get dual-axis charts across modules. The data is tens of gigabytes and must stay on-site, so Gemini gets only the schema and the question and returns SQL. EcoSphere runs that SQL locally, and the schema the model sees is limited by the user's permissions.",
+        "**AI Analyst that never sees the data.** Users ask in plain English and get dual-axis charts across modules. The data is tens of gigabytes and must stay on-site, so Gemini gets only the schema and the question and returns SQL. EcoSphere runs that SQL locally, and the schema the model sees is limited by the user’s permissions.",
       ),
       s(
-        "**Team process.** Four Agile sprints in Jira. I set up the Git feature-branch and pull-request workflow and reviewed the team's code.",
+        "**Team process.** Four Agile sprints in Jira. I set up the Git feature-branch and pull-request workflow and reviewed the team’s code.",
       ),
     ],
     hardPart: {
@@ -195,7 +195,13 @@ export const projects: Project[] = [
     ],
     stack: ["PowerShell", "Markdown"],
     links: [{ label: "GitHub", href: "https://github.com/xnoahwang/cursor-prime" }],
-    code: "Plan Gate\nWrite the plan.\nWait for GO.\nThen change only the listed files.",
+    flow: [
+      { step: "Prompt", caption: "Split the score into three sortable columns." },
+      { step: "Plan", caption: "Goal, out of scope, done-when, files, verify." },
+      { step: "Approval", caption: "\u201cgo. Build it first so the result can be seen.\u201d" },
+      { step: "Delivered", caption: "Files changed, signature change, 10 tests passed." },
+    ],
+    realTurn,
     video: {
       src: "/vids/cursor-prime.mp4",
       transcript:
@@ -287,7 +293,7 @@ export const projects: Project[] = [
         "Send the audio to an advanced AI or high-end recognition service for better accuracy, or use the speech recognition built into the browser for the fastest response.",
       ),
       choice: s(
-        "Speed. We knew a high-end recognizer would hear more accurately, but in this scenario a slow command costs more than a misheard one. I used the browser's built-in Web Speech API: **no model to load, no extra round-trip through our back end**, and live partial results drive the wake word and the command countdown. The synonym library and phonetic fixes cover the lower accuracy, and the IFF check still runs before anything moves.",
+        "Speed. We knew a high-end recognizer would hear more accurately, but in this scenario a slow command costs more than a misheard one. I used the browser’s built-in Web Speech API: **no model to load, no extra round-trip through our back end**, and live partial results drive the wake word and the command countdown. The synonym library and phonetic fixes cover the lower accuracy, and the IFF check still runs before anything moves.",
       ),
     },
     results: [
@@ -301,7 +307,7 @@ export const projects: Project[] = [
     video: {
       src: "/vids/redteam.mp4",
       transcript:
-        "At the Red Team DefTech Hackathon, one operator commands several simulated drones by voice. The use case was a battlefield with unreliable networks, where every second matters, so we chose the browser's built-in speech recognition for the fastest response over a more accurate but slower service, and covered the accuracy gap with a synonym library and phonetic fixes. A parser splits one sentence into tasks for each drone, and a friend-or-foe check runs before anything moves. Ours was the only demo where one voice command sent two drones on different tasks at the same time. We placed third and won a CAD $1,000 prize.",
+        "At the Red Team DefTech Hackathon, one operator commands several simulated drones by voice. The use case was a battlefield with unreliable networks, where every second matters, so we chose the browser’s built-in speech recognition for the fastest response over a more accurate but slower service, and covered the accuracy gap with a synonym library and phonetic fixes. A parser splits one sentence into tasks for each drone, and a friend-or-foe check runs before anything moves. Ours was the only demo where one voice command sent two drones on different tasks at the same time. We placed third and won a CAD $1,000 prize.",
     },
   },
 ];

@@ -1,6 +1,6 @@
 /** Copy for the one-page portfolio: profile, About, education, and contact links. */
 
-export type Segment = { text: string; strong?: boolean };
+export type Segment = { text: string; strong?: boolean; code?: boolean };
 
 export const profile = {
   name: "Xujun (Noah) Wang",
@@ -9,10 +9,10 @@ export const profile = {
   permit: "Open work permit · No sponsorship required",
   about: {
     lead: [
-      { text: "I'm a junior software developer in Calgary. I build " },
+      { text: "I’m a junior software developer in Calgary. I build " },
       { text: "full-stack web apps", strong: true },
       {
-        text: " with React/TypeScript, Node.js, Python, and SQL Server, and I ship AI features with checks around them. I graduated from SAIT's Software Development Diploma in April 2026 with a ",
+        text: " with React/TypeScript, Node.js, Python, and SQL Server, and I ship AI features with checks around them. I graduated from SAIT’s Software Development Diploma in April 2026 with a ",
       },
       { text: "4.0 GPA", strong: true },
       { text: "." },
@@ -22,7 +22,7 @@ export const profile = {
         label: "Real client",
         text: [
           {
-            text: "Led development of EcoSphere for SAIT's Green Building Technology Access Centre: 7+ years of building data, queries about ",
+            text: "Led development of EcoSphere for SAIT’s Green Building Technology Access Centre: 7+ years of building data, queries about ",
           },
           { text: "10x faster", strong: true },
           { text: ", and a client team that called us a \u201cdream team.\u201d" },

@@ -1,4 +1,7 @@
 :root {
+  /* Card border + padding. About text stops this far from the column edge so it ends where
+     card text and the diploma image end. */
+  --card-edge: 21px;
   --canvas: #0a0a0a;
   --card: #141416;
   --soft: #1a1c20;
@@ -49,6 +52,7 @@ h2 {
 h3 {
   font-size: 20px;
   line-height: 1.3;
+  text-wrap: balance;
 }
 a {
   color: inherit;
@@ -87,8 +91,9 @@ a.pill {
 }
 .nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px 14px;
   position: sticky;
   top: 0;
   /* Above page content, below the walkthrough drawer (z-index 20). */
@@ -100,6 +105,35 @@ a.pill {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
+}
+/* Resume link: an outlined control in nav type (mono 12px), right end of the bar on narrow screens. */
+.rail-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 9999px;
+  color: var(--body);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    color 180ms linear,
+    background-color 180ms linear,
+    border-color 180ms linear;
+}
+.rail-resume:hover {
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+.rail-resume-icon {
+  display: none;
 }
 @media (max-width: 899.98px) {
   /* Drop the header's box so the sticky nav sticks to the whole page, not just the header. */
@@ -194,14 +228,14 @@ a.pill {
   transform: translateY(-50%);
   white-space: nowrap;
   pointer-events: none;
-  color: var(--accent);
+  color: var(--body);
   font-family: var(--mono);
   font-size: 12px;
   line-height: 1;
   letter-spacing: 0.4px;
 }
 .content {
-  padding: 32px 0 48px;
+  padding-top: 32px;
 }
 section {
   scroll-margin-top: 72px;
@@ -216,7 +250,28 @@ section {
 }
 .lead-tight {
   margin: 0;
-  max-width: 66ch;
+}
+#about .body {
+  margin-right: var(--card-edge);
+}
+/* Running text fills its container, like the diploma image. Justified from 600px up;
+   narrower columns stay left-aligned because justify opens rivers there. */
+.body,
+.points li {
+  text-wrap: pretty;
+}
+@media (min-width: 600px) {
+  .body,
+  .points li {
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+  }
+}
+/* Inline code never wraps, so justify cannot fill those lines evenly; text with code stays left-aligned. */
+.body:has(.code-inline),
+.points li:has(.code-inline) {
+  text-align: left;
 }
 .body {
   color: var(--body);
@@ -224,30 +279,53 @@ section {
 .card .body {
   color: var(--ink);
 }
+/*
+ * Type scale, top to bottom:
+ *   .eyebrow  section heading (h2): the only accent + mono text style.
+ *   h3        card title: sans, ink.
+ *   .meta     card context line and small sub-headings: mono, muted.
+ *   .label    lead-in inside a card or list: smaller mono, muted.
+ *   .body     running text.
+ */
 .eyebrow,
 .meta,
-.tags li,
-.label {
+.label,
+.tags li {
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 .eyebrow {
   margin-bottom: 16px;
   color: var(--accent);
-}
-h2.eyebrow {
   font-size: 13px;
   line-height: 1.4;
   letter-spacing: 1.6px;
 }
 .meta {
   color: var(--mute);
+  font-size: 12px;
+  letter-spacing: 1.2px;
 }
 .label {
-  color: var(--accent);
-  margin-right: 8px;
+  display: block;
+  margin: 0 0 6px;
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 1px;
+}
+/* Field: label on its own line, content below. Sibling fields sit 20px apart. */
+.field > :last-child {
+  margin-bottom: 0;
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.field .field {
+  margin-top: 20px;
 }
 .row,
 .tags {
@@ -256,21 +334,19 @@ h2.eyebrow {
   gap: 8px;
   align-items: center;
 }
-.row {
-  margin-top: 16px;
-}
 .tags {
   list-style: none;
   padding: 0;
-  margin: 4px 0;
+  margin: 0;
 }
 .tags li {
-  border: 1px solid var(--accent);
+  border: 1px solid rgba(77, 163, 255, 0.35);
   border-radius: 9999px;
-  padding: 6px 12px;
-  color: var(--canvas);
-  background: var(--accent);
-  font-weight: 500;
+  padding: 5px 12px;
+  color: var(--body);
+  background: rgba(77, 163, 255, 0.06);
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 .pill {
   display: inline-flex;
@@ -293,12 +369,12 @@ h2.eyebrow {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 24px;
+  padding: calc(var(--card-edge) - 1px);
 }
 .project {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 .project .body {
   line-height: 1.65;
@@ -321,10 +397,16 @@ h2.eyebrow {
 .plain li {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 12px;
   padding: 10px 0;
   border-top: 1px solid var(--line);
   color: var(--ink);
+  line-height: 1.4;
+}
+/* The card padding already closes the list; a last-row pad would double the bottom space. */
+.plain li:last-child {
+  padding-bottom: 0;
 }
 .plain .mono {
   font-size: 12px;
@@ -340,32 +422,114 @@ h2.eyebrow {
   border-radius: 8px;
   background: var(--soft);
 }
-.code {
+/* Flow: the steps of one turn. Stacked by default; four across once the card is wide enough. */
+.project {
+  container-type: inline-size;
+}
+.flow {
+  display: grid;
+  gap: 12px;
   margin: 0;
-  padding: 16px;
+  padding: 0;
+  list-style: none;
+}
+.flow-step {
+  position: relative;
+  padding: 12px 14px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--canvas);
-  color: var(--body);
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.55;
-  white-space: pre-wrap;
+  background: var(--soft);
 }
+/* Short captions in small boxes read better ragged than justified. */
+.flow .body {
+  text-align: left;
+}
+/* Connector: a short muted line into the next step, vertical when stacked. */
+.flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -13px;
+  width: 1px;
+  height: 12px;
+  background: var(--mute);
+}
+@container (min-width: 600px) {
+  .flow {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .flow-step:not(:last-child)::after {
+    left: auto;
+    right: -13px;
+    top: 50%;
+    bottom: auto;
+    width: 12px;
+    height: 1px;
+  }
+}
+/* Inline code: file names and commands. One line each, so a path never splits or hyphenates. */
+.code-inline {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.85em;
+  white-space: nowrap;
+  hyphens: none;
+  /* Show commands exactly as typed: "--test", not a ligature dash. */
+  font-variant-ligatures: none;
+}
+/* On the narrowest drawers a long signature would overflow; let it wrap at its own spaces, each piece boxed. */
+@media (max-width: 599.98px) {
+  .code-inline {
+    white-space: normal;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+/* Quoted words (the prompt and the approval): same accent rule and tint as the Hard part box. */
+.quote {
+  margin: 0;
+  padding: 12px 16px 10px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--soft);
+}
+/* Last band: a 44px tap target with 16px padding leaves about 30px above and below the text. */
 .foot {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 12px;
+  padding: 16px 0;
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mute);
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.foot a:hover {
+  color: var(--ink);
 }
 .mono {
   font-family: var(--mono);
 }
 
+/* While a drawer is open the page behind it does not scroll (wheel, keys, or touch). */
+html.drawer-open {
+  overflow: hidden;
+}
+/* contain: reaching the drawer's top or bottom never hands the scroll on to the page. */
 .drawer-root {
   position: fixed;
   inset: 0;
   z-index: 20;
+  overscroll-behavior: contain;
 }
 .drawer-scrim {
   position: absolute;
@@ -373,14 +537,18 @@ h2.eyebrow {
   border: 0;
   background: rgba(0, 0, 0, 0.55);
   cursor: pointer;
+  /* A swipe on the backdrop (iOS) must not pan the page behind it. */
+  touch-action: none;
 }
 .drawer {
   position: absolute;
   top: 0;
   right: 0;
   height: 100%;
-  width: min(100%, 28rem);
+  /* Both drawers share one width: 36rem leaves ~528px of text, about 70 characters per line. */
+  width: min(100%, 36rem);
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 24px;
   background: var(--canvas);
   border-left: 1px solid var(--line);
@@ -402,6 +570,32 @@ h2.eyebrow {
 }
 .drawer-head .pill {
   flex-shrink: 0;
+}
+/*
+ * Real-turn drawer. Sections are separated like page bands (rule + 24px); paragraphs sit 12px apart;
+ * sub-points nest under their section behind a muted left rule, 20px from the text around them.
+ */
+.drawer-body {
+  margin-top: 20px;
+}
+.turn-section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.drawer-body .body + .body {
+  margin-top: 12px;
+}
+.subfields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.body + .subfields,
+.subfields + .body {
+  margin-top: 20px;
 }
 .drawer-video {
   width: 100%;
@@ -438,6 +632,7 @@ h2.eyebrow {
   }
   .nav-link,
   .nav-link::before,
+  .rail-resume,
   .contact-icon {
     transition: none;
   }
@@ -490,12 +685,21 @@ h2.eyebrow {
     transform: scaleX(1);
     background: var(--accent);
   }
+  .rail-resume {
+    margin: 20px 0 0;
+  }
+  :root {
+    --card-edge: 25px;
+  }
+  .callout {
+    padding: 16px 20px 13px;
+  }
+  .rail-resume-icon {
+    display: block;
+  }
   .rail-meta {
     margin-top: auto;
     padding-top: 24px;
-  }
-  .content {
-    padding: 32px 0 64px;
   }
   section {
     scroll-margin-top: 24px;
@@ -507,16 +711,7 @@ h2.eyebrow {
 
 /* About and STAR project cards. Same tokens, one accent. */
 .proof {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0;
-  max-width: 66ch;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.proof li {
-  color: var(--body);
+  margin: 20px 0;
 }
 .seeking {
   margin-top: 12px;
@@ -532,12 +727,8 @@ h2.eyebrow {
 .tagline {
   color: var(--body);
 }
-.role {
-  color: var(--mute);
-  font-size: 14px;
-}
 .points {
-  margin: 8px 0 0;
+  margin: 0;
   padding-left: 20px;
   display: flex;
   flex-direction: column;
@@ -548,8 +739,9 @@ h2.eyebrow {
 .points li::marker {
   color: var(--accent);
 }
+/* The 44px summary is a tap target; the negative margin keeps the visible gap to the next field at about 20px. */
 .more {
-  margin-top: 8px;
+  margin-bottom: -12px;
 }
 .more summary {
   display: flex;
@@ -558,7 +750,7 @@ h2.eyebrow {
   min-height: 44px;
   list-style: none;
   cursor: pointer;
-  color: var(--accent);
+  color: var(--mute);
   font-size: 12px;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -576,11 +768,9 @@ h2.eyebrow {
 .more summary:hover {
   color: var(--ink);
 }
+/* Bottom padding is 3px less than the top: body text has ~3px more line-height leading than the label. */
 .callout {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  padding: 16px 16px 13px;
   border-left: 2px solid var(--accent);
   border-radius: 0 8px 8px 0;
   background: var(--soft);

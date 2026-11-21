@@ -39,7 +39,7 @@ To add a video, put the file at the path in that project's `video.src`, then reb
 
 ## Deploy
 
-1. Copy `.env.example` to `.env.local` (or set the variable in the host) with `NEXT_PUBLIC_SITE_URL` set to the public origin. It is only used for the canonical URL, Open Graph, and the sitemap.
+1. Copy `.env.example` to `.env.local` (or set the variable in the host) with `NEXT_PUBLIC_SITE_URL` set to the public origin. It is only used for the canonical URL, Open Graph, robots.txt, and the sitemap (read in `lib/site.ts`). `npm run build` stops with an error when it is missing, so a build never ships localhost URLs.
 2. `npm run build`.
 3. Upload `out/` to any static host (Vercel, Netlify, GitHub Pages, S3). On Vercel, the default Next.js preset works as is.
 

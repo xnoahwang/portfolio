@@ -1,4 +1,4 @@
-/** Diploma, languages, LinkedIn, and the full-resume download. */
+/** Diploma and languages. */
 
 import Image from "next/image";
 import { profile } from "@/content/profile";
@@ -10,16 +10,16 @@ export function Education() {
       <h2 className="eyebrow">Education</h2>
       <div className="resume">
         <div className="card">
-          <p className="eyebrow">Diploma</p>
+          <p className="meta">Diploma</p>
           <h3>{profile.education.credential}</h3>
           <p className="body">{profile.education.school}</p>
           <p className="body">
             {profile.education.dates} · {profile.education.gpa}
           </p>
-          <Image className="shot" src={diploma} alt="Diploma scan" />
+          <Image className="shot" src={diploma} alt="SAIT Software Development diploma" />
         </div>
         <div className="card">
-          <p className="eyebrow">Languages</p>
+          <p className="meta">Languages</p>
           <ul className="plain">
             {profile.languages.map((language) => (
               <li key={language.name}>
@@ -28,20 +28,6 @@ export function Education() {
               </li>
             ))}
           </ul>
-        </div>
-        <div className="row">
-          <a className="pill" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-          <a
-            className="pill"
-            href={profile.resumePdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            download
-          >
-            Download full resume
-          </a>
         </div>
       </div>
     </section>

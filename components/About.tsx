@@ -1,6 +1,7 @@
 /** Intro: who I am, three proof points, how I work, and what I am looking for. */
 
 import { profile } from "@/content/profile";
+import { Field } from "./Field";
 import { Rich } from "./Rich";
 
 export function About() {
@@ -11,13 +12,15 @@ export function About() {
       <p className="body lead-tight">
         <Rich parts={about.lead} />
       </p>
-      <ul className="proof">
+      <div className="fields proof">
         {about.proof.map((item) => (
-          <li key={item.label}>
-            <span className="mono label">{item.label}</span> <Rich parts={item.text} />
-          </li>
+          <Field key={item.label} label={item.label} level={3}>
+            <p className="body">
+              <Rich parts={item.text} />
+            </p>
+          </Field>
         ))}
-      </ul>
+      </div>
       <p className="body lead-tight">{about.how}</p>
       <p className="body lead-tight seeking">
         <strong>{about.seeking}</strong>
