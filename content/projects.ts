@@ -16,7 +16,7 @@ export type Project = {
   role: string;
   situation: Segment[];
   task: Segment[];
-  /** Each item is "what I did, and why". The first three show; the rest fold. */
+  /** Each item is "what I did, and why". */
   actions: Segment[][];
   /** The problem-solving story: the problem, the options, and the choice with its reason. */
   hardPart: { problem: Segment[]; options: Segment[]; choice: Segment[] };
@@ -36,29 +36,29 @@ export const projects: Project[] = [
     eyebrow: "Personal project · Solo · 2026",
     title: "Calgary School Map",
     tagline:
-      "Ranks Calgary schools on the right provincial exam and maps the communities each one serves, for newcomer families. Live in six languages.",
-    role: "Solo developer: data pipeline, ranking logic, map, and UI",
+      "Most school finders start from an address. This one starts from the school: parents who put education first pick a strong school, then choose a community in its area to rent or buy. Live in six languages.",
+    role: "Solo developer, end to end, in Cursor with Grok 4.7 as the coding agent: data pipeline, ranking logic, map, and UI",
     situation: s(
-      "Newcomer parents choose where to live partly by schools, but exam results, attendance zones, and community data sit in **separate government files and PDFs**.",
+      "Newcomer parents who put education first don’t ask **“which school is near this house?”** They ask **“which school is best, and where should we live to get in?”** Tools like CBE School Finder start from an address, so working backward from the school meant stitching together exam results, attendance zones, and community facts from **separate government files and PDFs**.",
     ),
     task: s(
-      "Build one page that ranks every school fairly and shows which communities it serves, using only data a parent can trust.",
+      "Build one page that starts from the school, ranks it on the exam it actually writes, and then shows the communities in its area, using only data a parent can trust.",
     ),
     actions: [
       s(
         "**Ranked on the right test.** Three lists: elementary and junior high by Alberta PAT (Grades 6 and 9), high school by diploma exam, so a high school is never scored on a test it doesn’t write.",
       ),
       s(
-        "**Python data pipeline.** Joins Open Calgary and Alberta Education data into prebuilt JSON/GeoJSON, parses community-profile PDFs, and reads CBE survey tables with OCR.",
+        "**School first, then the area.** I matched each CBE school to its attendance and walk zones from CBE School Finder data, then joined every community inside to its 2026 assessed values and its calgary.ca community profile (2021 census). A school with no published CBE zone outlines the community it sits in and says so, instead of guessing a zone.",
       ),
       s(
-        "**Safe weekly refresh.** A failed fetch keeps the last good file. CI runs pytest, Node ranking tests, and a data-verify script before each Vercel deploy.",
+        "**Python data pipeline.** Joins Open Calgary and Alberta Education data into prebuilt JSON/GeoJSON, parses community-profile PDFs, and reads CBE survey tables with OCR, so opening the page does not call a city or province API.",
       ),
       s(
-        "**Zones on demand.** The Leaflet map loads CBE attendance and walk zones only when a school is picked. A school with no published zone outlines its community and says so.",
+        "**Safe weekly refresh.** A failed fetch keeps the last good file (CBE directory, Alberta contacts, and CBE zones). Every change passes pytest, Node ranking tests, and a data-verify script locally before it ships to Vercel; GitHub Actions reruns them on every push to main.",
       ),
       s(
-        "**Smooth zoom.** Leaflet’s default wheel zoom reset the view on every notch and flashed the basemap. I wrote a wheel handler that scales the picture already on screen, allows fractional zoom levels, and settles about 280 ms after scrolling stops, then saved the fix as a project rule for the AI agent.",
+        "**Smooth zoom.** Leaflet’s default wheel zoom reset the view on every notch and flashed the basemap. I wrote a wheel handler with zoomSnap 0 for fractional levels, kept the zoom centered on the cursor, and committed the new level about 280 ms after the wheel went quiet, then saved the behavior as the project rule map-zoom.mdc.",
       ),
     ],
     hardPart: {
@@ -74,12 +74,17 @@ export const projects: Project[] = [
     },
     results: [
       s(
-        "**400+ elementary and junior high schools** across **223 communities**, plus 111 senior high schools (78 with a published result).",
+        "**Answers the question parents actually ask.** Pick a school, see how it ranks, and for CBE schools open its attendance and walk zones with every community inside, each with 2026 home values and 2021 census facts such as income, rent, and languages spoken at home. For other schools, the map shows the community the school sits in.",
       ),
       s(
-        "**Live** in six languages: English, French, Simplified and Traditional Chinese, Japanese, and Korean.",
+        "**Every school a parent might consider.** 474 Calgary schools across CBE, Catholic, charter, francophone, other public, and private: 386 elementary, 203 junior high, and 114 high school listings. Ranked on Grade 6 and 9 PAT and diploma exams, refreshed weekly, and a missing result says “no data”, never zero.",
       ),
-      s("Built in Cursor with an AI agent working under my own rules package, cursor-prime."),
+      s(
+        "**Shaped by real parents.** After I shared it on LinkedIn, a parent wrote that finding a school and neighborhood for his son had meant checking several websites, and asked for high schools. High school rankings by diploma exam are now live.",
+      ),
+      s(
+        "**For families from anywhere.** **Live** in English, French, Simplified and Traditional Chinese, Japanese, and Korean, so a parent who just landed can use it in their own language.",
+      ),
     ],
     stack: ["Python", "JavaScript", "Leaflet", "pytest", "GitHub Actions", "Vercel"],
     links: [
@@ -89,7 +94,7 @@ export const projects: Project[] = [
     video: {
       src: "/vids/school-maps.mp4",
       transcript:
-        "Newcomer families pick a Calgary community without a single view of school results. One page ranks 400+ elementary and junior high schools and draws attendance zones on a Leaflet map. The pipeline joins Open Calgary and Alberta Education data. 223 communities, PAT and diploma rankings, UI in 6 languages. A failed fetch keeps the last good file.",
+        "Most school finders start from an address. This one starts from the school: parents who put education first pick a strong school, then choose a community inside its attendance zone to rent or buy. One page ranks schools on the exam they actually write — PAT for elementary and junior high, the diploma exam for high school — then » opens the communities in that school’s attendance zone, with 2026 assessed values and calgary.ca community-profile data. The lists cover 386 elementary, 203 junior high, and 114 high schools across 223 communities, with 78 of 114 high schools showing a published diploma result. The UI is in six languages. Every change is tested locally before it ships to Vercel.",
     },
   },
   {

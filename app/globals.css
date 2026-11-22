@@ -739,35 +739,6 @@ html.drawer-open {
 .points li::marker {
   color: var(--accent);
 }
-/* The 44px summary is a tap target; the negative margin keeps the visible gap to the next field at about 20px. */
-.more {
-  margin-bottom: -12px;
-}
-.more summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  list-style: none;
-  cursor: pointer;
-  color: var(--mute);
-  font-size: 12px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-.more summary::-webkit-details-marker {
-  display: none;
-}
-.more summary::before {
-  content: "+";
-  font-size: 14px;
-}
-.more[open] summary::before {
-  content: "\2212";
-}
-.more summary:hover {
-  color: var(--ink);
-}
 /* Bottom padding is 3px less than the top: body text has ~3px more line-height leading than the label. */
 .callout {
   padding: 16px 16px 13px;

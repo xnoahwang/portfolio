@@ -1,4 +1,4 @@
-/** Intro: who I am, three proof points, how I work, and what I am looking for. */
+/** Intro: who I am, two proof points, and what I am looking for. */
 
 import { profile } from "@/content/profile";
 import { Field } from "./Field";
@@ -21,7 +21,6 @@ export function About() {
           </Field>
         ))}
       </div>
-      <p className="body lead-tight">{about.how}</p>
       <p className="body lead-tight seeking">
         <strong>{about.seeking}</strong>
       </p>

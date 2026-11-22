@@ -12,10 +12,8 @@ export const profile = {
       { text: "I’m a junior software developer in Calgary. I build " },
       { text: "full-stack web apps", strong: true },
       {
-        text: " with React/TypeScript, Node.js, Python, and SQL Server, and I ship AI features with checks around them. I graduated from SAIT’s Software Development Diploma in April 2026 with a ",
+        text: " with React/TypeScript, Node.js, Python, and SQL Server, and I ship AI features with checks around them.",
       },
-      { text: "4.0 GPA", strong: true },
-      { text: "." },
     ] as Segment[],
     proof: [
       {
@@ -37,16 +35,7 @@ export const profile = {
           { text: " with a CAD $1,000 prize at the Red Team DefTech Hackathon." },
         ],
       },
-      {
-        label: "Ships solo",
-        text: [
-          { text: "Calgary School Map is " },
-          { text: "live", strong: true },
-          { text: ": a weekly data pipeline, tests in CI, and a UI in six languages." },
-        ],
-      },
     ] as { label: string; text: Segment[] }[],
-    how: "I write the plan before the code, and I call a change done only when a test, lint, or build says so.",
     seeking: "Looking for junior full-stack, software developer, or QA roles in Canada.",
     status: ["Open work permit", "No sponsorship required", "Open to relocation"],
   },

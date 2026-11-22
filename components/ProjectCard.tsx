@@ -1,4 +1,4 @@
-/** One project card: role, STAR fields, and the hard part, each as a labelled Field. Extra actions fold under "More detail". */
+/** One project card: role, STAR fields, and the hard part, each as a labelled Field. */
 
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -9,9 +9,6 @@ import { Flow } from "./Flow";
 import { RealTurn } from "./RealTurn";
 import { Rich } from "./Rich";
 import { Walkthrough } from "./Walkthrough";
-
-/** Actions shown before the fold. The rest open with a native <details>. */
-const VISIBLE_ACTIONS = 3;
 
 /** Runs at build time (static export). Without the file, the drawer shows a placeholder instead of a player. */
 function hasFile(src: string) {
@@ -31,8 +28,6 @@ function Points({ items }: { items: Segment[][] }) {
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const shown = project.actions.slice(0, VISIBLE_ACTIONS);
-  const folded = project.actions.slice(VISIBLE_ACTIONS);
   const hasVideo = hasFile(project.video.src);
   return (
     <article className="card project" id={project.id}>
@@ -55,13 +50,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </p>
       </Field>
       <Field label="Action" level={4}>
-        <Points items={shown} />
-        {folded.length > 0 ? (
-          <details className="more">
-            <summary className="mono">More detail</summary>
-            <Points items={folded} />
-          </details>
-        ) : null}
+        <Points items={project.actions} />
       </Field>
       <Field label="Hard part" level={4} className="callout">
         <p className="body">
