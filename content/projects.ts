@@ -102,32 +102,35 @@ export const projects: Project[] = [
     eyebrow: "Capstone · Client: SAIT GBTAC · Team of 4 · 2025–2026",
     title: "EcoSphere",
     tagline:
-      "Energy, water, and carbon dashboards with forecasts and a plain-English AI analyst, built on 7+ years of building sensor data.",
-    role: "Key Developer & Technical Architect",
+      "At GBTAC, only the people who could write SQL could reach seven years of building data, so everyone else waited in line. EcoSphere turns it into interactive data visualization dashboards anyone with permission can use, plus an AI analyst that answers plain-English questions with charts.",
+    role: "Key Developer & Technical Architect: core dashboards, front end, role-based access, the AI Analyst, 4-tier forecasting, and on-premises deployment to the client’s internal servers",
     situation: s(
-      "SAIT’s Green Building Technology Access Centre (GBTAC) had **7+ years** of electricity, water, thermal, and gas readings spread across a **900+ table database**, with no simple way to monitor or forecast from it.",
+      "SAIT’s Green Building Technology Access Centre (GBTAC) had **7+ years** of electricity, water, thermal, and natural gas readings in a **900+ table** SQL Server database, and no data visualization. **Only staff who knew SQL could get at it.** Anyone else who wanted to see something had to ask one of them to write the query, and wait.",
     ),
     task: s(
-      "Lead the full-stack build, and make the numbers fast and trustworthy enough for GBTAC staff to run on their own machines.",
+      "Let anyone in the building with the right permissions find answers on their own, without SQL, on the systems GBTAC already runs.",
     ),
     actions: [
       s(
-        "**Scoped the data first.** With GBTAC staff, narrowed 900+ tables to the **29 actually in use** (14 electricity, 2 water, 13 thermal) and imported the cleaned data into SQL Server, checking row counts against the source.",
+        "**Dashboards instead of SQL.** I built the React front end and the core data visualization dashboards (Chart.js) for electricity, water, thermal, natural gas, and carbon footprint, so staff pick what to look at, such as a whole floor’s temperature sensors, electricity by phase or by equipment, or the hot water or rainwater system, then a date range, and get an interactive time-series chart, with no query to write.",
       ),
       s(
-        "**Made queries fast, with a way back.** Indexed the time and sensor columns, rewrote hourly grouping around DATEPART, and upgraded SQL Server Express 2019 to 2025, which also raised the size cap from 10 GB to 50 GB. Every index change shipped with a rollback script.",
+        "**Then a step further: the AI Analyst.** Once the dashboards were live, we found their limit: each one shows only its own kind of data, so nobody could put **water next to electricity**, or temperature next to power. The standard dashboards cover everyday lookups, so I built the AI Analyst for deeper analysis and cross-module comparison: natural-language-to-SQL with an LLM, open to anyone with permission, turning one plain-English question into a custom or dual-axis chart.",
       ),
       s(
-        "**Forecasts on clean days only.** Missing readings were skewing forecasts, so I built a completeness check: a day feeds a forecast only if all **96 fifteen-minute readings** are there.",
+        "**The AI never sees the data.** The database is far too large and must stay on-site, so I send Google Gemini only the database schema (table names and structure) and the question, and Gemini returns a SQL query and a chart spec as JSON. EcoSphere runs the query locally and draws the chart, and the schema the model sees is limited to the modules the user is allowed to access.",
       ),
       s(
-        "**An API built for shared use.** A layered Node/Express REST API with a connection-pool fallback, input validation, TTL caching, rate limiting (200 requests/minute), and role-based access control per module, which I wrote. Jest/Supertest security tests cover it.",
+        "**Cut 900+ tables to 29.** With GBTAC staff, I narrowed the database to the **29 tables actually in use**, migrated the cleaned data into SQL Server with row counts checked against the source, indexed the time and sensor columns for query performance, and moved to SQL Server 2025, with a rollback script for every index change.",
       ),
       s(
-        "**AI Analyst that never sees the data.** Users ask in plain English and get dual-axis charts across modules. The data is tens of gigabytes and must stay on-site, so Gemini gets only the schema and the question and returns SQL. EcoSphere runs that SQL locally, and the schema the model sees is limited by the user’s permissions.",
+        "**Forecasts that know how much data they have.** Sensors go quiet for days, so I built a **4-tier time-series forecast** that picks the best method the data supports: Holt-Winters with two years of data at 70%+ completeness, then a seasonal weighted model, then a trend line, then a 7-day moving average. Each forecast shows its confidence and a warning when it falls back, and with too little data it says so instead of guessing.",
       ),
       s(
-        "**Team process.** Four Agile sprints in Jira. I set up the Git feature-branch and pull-request workflow and reviewed the team’s code.",
+        "**A secure, layered API.** I built a Node.js/Express REST API with input validation, caching, rate limiting, and role-based access control (RBAC), and wrote Jest/Supertest security tests for it.",
+      ),
+      s(
+        "**Ran the team’s Git workflow.** Four Agile sprints in Jira. I set up the feature-branch and pull-request workflow and did code review for the team.",
       ),
     ],
     hardPart: {
@@ -142,18 +145,25 @@ export const projects: Project[] = [
       ),
     },
     results: [
-      s("Date-range queries about **10x faster**."),
-      s("Handed over with a user manual, API docs, and a troubleshooting guide."),
+      s(
+        "**No more waiting on the SQL person.** Anyone in the building with permission can look up their own data in a few clicks, or ask the AI Analyst in one plain-English sentence.",
+      ),
+      s(
+        "**Deeper analysis for advanced users.** For the first time, they can compare data types on one chart, such as water against electricity.",
+      ),
+      s(
+        "**Deployed on-premises,** as an internal system on GBTAC’s own servers rather than a hosted SaaS, and handed over with a user manual, API docs, and a troubleshooting guide. Date-range queries got about **10x faster** after the index and upgrade work.",
+      ),
       s(
         "Won a **$2,400 SAIT Innovative Student Project Fund (ISPF) grant** in a competitive round. At delivery, GBTAC staff called us a **\u201cdream team.\u201d**",
       ),
     ],
-    stack: ["React", "Node.js/Express", "SQL Server", "Google Gemini", "Jest/Supertest"],
+    stack: ["React", "Material-UI", "Chart.js", "Node.js/Express", "REST API", "SQL Server", "Google Gemini", "RBAC", "Jest/Supertest"],
     links: [],
     video: {
       src: "/vids/ecosphere.mp4",
       transcript:
-        "GBTAC needed to monitor energy, water, and carbon across seven years of building data. I narrowed 900+ tables to the 29 in use, then upgraded SQL Server and rewrote the queries. Queries became about 10x faster.",
+        "At GBTAC, only staff who knew SQL could reach seven years of building data, so everyone else had to ask and wait. I built dashboards for each module, then the AI Analyst, so anyone with permission can look things up or ask in plain English, even comparing water against electricity. Gemini sees only the schema and returns a query; EcoSphere runs it locally, so the data never leaves their servers.",
     },
   },
   {

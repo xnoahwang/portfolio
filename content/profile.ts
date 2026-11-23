@@ -9,7 +9,7 @@ export const profile = {
   permit: "Open work permit · No sponsorship required",
   about: {
     lead: [
-      { text: "I’m a junior software developer in Calgary. I build " },
+      { text: "Hello and welcome! I’m Noah, a junior software developer in Calgary. I build " },
       { text: "full-stack web apps", strong: true },
       {
         text: " with React/TypeScript, Node.js, Python, and SQL Server, and I ship AI features with checks around them.",
@@ -20,7 +20,7 @@ export const profile = {
         label: "Real client",
         text: [
           {
-            text: "Led development of EcoSphere for SAIT’s Green Building Technology Access Centre: 7+ years of building data, queries about ",
+            text: "Key developer and technical architect on EcoSphere for SAIT’s Green Building Technology Access Centre: 7+ years of building data, queries about ",
           },
           { text: "10x faster", strong: true },
           { text: ", and a client team that called us a \u201cdream team.\u201d" },
