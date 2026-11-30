@@ -171,41 +171,48 @@ export const projects: Project[] = [
     eyebrow: "Open source · Solo · 2026",
     title: "cursor-prime",
     tagline:
-      "A machine-wide rules package that makes AI coding agents plan first and prove their work.",
-    role: "Solo author",
+      "Most AI coding agents start by changing files. This one starts with a plan: the agent writes what it will do, waits for a literal GO, then proves the work with a Delta Report. One install and one User Rules paste, and every project follows it.",
+    role: "Solo author of a global Cursor settings package. Andrej Karpathy’s LLM coding guidance was the starting point; I then screened and fused ideas from other coding skills, keeping only what earned a place, and bundled that as Plan Gate, slash commands, a Windows installer, and a one-time User Rules paste",
     situation: s(
-      "AI coding agents would start editing before the direction was agreed, drift outside the task, and report \u201cdone\u201d **without proof**, which wasted credits and review time.",
+      "AI coding agents often **open the files first**. They edit before the direction is agreed, drift into adjacent refactors, and report **“done” with no test or build output to check**. By the time you see the wrong turn, the credits are already spent, and you are left reading every diff to find out what changed.",
     ),
-    task: s("Give every project on my machine the same discipline, with no per-project setup."),
+    task: s(
+      "Give every project on the machine the same plan-first, prove-your-work discipline, after one install and one User Rules paste, not a setup step in each repo.",
+    ),
     actions: [
       s(
-        "**Plan Gate.** On non-trivial tasks the agent writes a plan and waits for my GO before it changes code.",
+        "**Plan Gate.** On a non-trivial task the agent writes a plan and waits for a literal GO before it changes any code, so a wrong direction is caught before tokens go into the wrong implementation.",
       ),
       s(
-        "**Delta Report.** Each task ends with the files changed, anything done off-plan, and the verify output, so drift shows up without reading every diff.",
+        "**Delta Report.** Each of those tasks ends with the files changed, anything done off-plan, and the exact verify output, so drift shows up without reading every diff.",
       ),
       s(
-        "**Bounded retries.** After GO, a fix-and-retry loop runs against a hard verifier (test, lint, or build) and stops at an iteration cap.",
+        "**A capped fix-and-retry loop.** After GO, the agent fixes and re-runs a hard verifier — a test, a lint, or a build — and stops at a cap (default 8), so a failing check cannot burn credits in a silent retry spiral. `/plan`, `/verify`, and `/loop` are there when you want to force the gate, audit the work, or run that loop on demand.",
       ),
       s(
-        "**Safe install.** Slash commands (/plan, /delta, /verify, /debug, /handoff), an optional hook that blocks destructive commands, and scripts that back up existing files, record a manifest, and uninstall only what they added.",
+        "**Started from Karpathy, then screened and fused.** Andrej Karpathy’s LLM coding guidance was the starting point: surgical changes, simplicity first, and verifiable goals. I then tested ideas from other skills and kept only what fit: from obra/superpowers, an optional design check, workflow-scale task breakdown, and `/debug`; from mattpocock/skills, optional `/grill` and shared context; from ponytail, the least-new-code ladder only, not its hooks or commands; and from Cloudflare, a security-audit skill that installs when missing and runs only when asked. The rest was left out.",
+      ),
+      s(
+        "**One install, one paste.** `install.ps1` places the global slash commands and copies the rules to the clipboard. Cursor has no file API for User Rules, so a one-time paste under Customize → Rules → User is still required; after that, every project follows them. `uninstall.ps1` removes only what the manifest recorded.",
       ),
     ],
     hardPart: {
       problem: s(
-        "Cursor has **no reliable global rules file**, so rules saved in one place are not guaranteed to load in every project.",
+        "Cursor has **no reliable global rules file** — a known limitation — so rules saved in one folder are not guaranteed to load in the next project.",
       ),
       options: s(
-        "Copy the rules into each project, or rely on the global rules file and hope it loads.",
+        "Copy the same rules into every repo, or write a global rules file and hope each Cursor version picks it up.",
       ),
       choice: s(
-        "Layer it. A one-time User Rules paste carries the core rules, global slash commands always load, and a global rules file is installed as a best effort. The README has a table showing which parts are reliable.",
+        "Neither on its own. The reliable path is a **one-time User Rules paste**: Cursor has no file API for that, so the installer copies the text to the clipboard and still asks you to paste. Global slash commands, which do load reliably, are installed by the script, and a global rules file is written only as a best effort. **Install alone does not turn the rules on.**",
       ),
     },
     results: [
-      s("**One script** installs it for every project, and one removes it."),
       s(
-        "I use it daily: Calgary School Map was built under it, and I used it in a timed technical assessment.",
+        "**One setup for the whole machine.** Run `install.ps1`, paste User Rules once, and every project — including new ones — follows the same Plan Gate. `uninstall.ps1` removes only what the manifest recorded.",
+      ),
+      s(
+        "**I use it on real work.** Calgary School Map was built under it, and I used it in a timed technical assessment.",
       ),
     ],
     stack: ["PowerShell", "Markdown"],
@@ -220,7 +227,7 @@ export const projects: Project[] = [
     video: {
       src: "/vids/cursor-prime.mp4",
       transcript:
-        "AI coding sessions were changing files before a plan existed. cursor-prime is a global rules package. Plan Gate stops edits until the plan is written. A Delta Report lists what changed and how it was checked. One script installs or removes it for every project.",
+        "Most AI coding agents start by changing files. This one starts with a plan: the agent writes what it will do, waits for a literal GO, then ends with a Delta Report of what changed and how it was checked. cursor-prime is a global Cursor settings package, starting from Karpathy’s coding guidance and then screening and fusing ideas from other skills. Run the Windows installer, paste User Rules once, and every project follows that discipline. Slash commands include /plan, /verify, and /loop, with a fix-and-retry cap so a failed verify cannot run forever.",
     },
   },
   {

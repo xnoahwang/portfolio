@@ -727,6 +727,20 @@ html.drawer-open {
 .tagline {
   color: var(--body);
 }
+.project-toggle {
+  align-self: flex-start;
+}
+.project-head .project-toggle {
+  margin-top: 8px;
+}
+.project-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.project-detail[hidden] {
+  display: none;
+}
 .points {
   margin: 0;
   padding-left: 20px;
