@@ -232,51 +232,60 @@ export const projects: Project[] = [
   },
   {
     id: "sharkroom",
-    eyebrow: "Hackathon · 1st of 38 teams · Team of 2 · 2026",
+    eyebrow: "Hackathon · 1st of 38 teams · Team of 2 · May 2026",
     title: "SharkRoom",
     tagline:
-      "Upload a pitch video. AI judges fact-check your numbers, score you, then question you.",
-    role: "Back end and AI features (team project; this card lists the parts I built)",
+      "Upload a pitch and rehearse the room. AI judges modeled on Shark Tank personalities watch the video and answer in their own voice — Mark Cuban with the notes he is known for, Barbara Corcoran with hers — so you can see what failed to land and adjust.",
+    role: "Back end and AI pipeline on a team of two: Gemini integration, the judge and Q&A flow, MediaPipe eye-contact tracking, fact-checking, and token tracking. This card lists the parts I built.",
     situation: s(
-      "Founders rehearse with friends who are too kind or chatbots that agree with them. **Nobody checks whether the market size they quote is real.**",
+      "Founders rehearse with friends who are too kind, or with chatbots that agree with them. **They never get the room** — the different voices, the pointed notes, the chance to see what failed to land and try again before it matters.",
     ),
     task: s(
-      "At the Cursor Community Hackathon Calgary, build the back end and AI pipeline for a pitch simulator whose judges know which claims held up.",
+      "At the Cursor Community Hackathon at SAIT, build the back end and AI pipeline for a pitch practice tool whose judges watch the video and advise in character.",
     ),
     actions: [
       s(
-        "**Fact-check first.** Verifiable claims are checked with Google Search grounding before judging, so each judge scores knowing which facts survived.",
+        "**Upload, then Gemini watches.** Pitch videos go to Google Gemini for the words, the delivery, and who the product is for. Optional competition rules or a judging PDF can be attached so the panel scores against those standards.",
       ),
       s(
-        "**Persona judges, streamed live.** Five judges drawn from nine personas run through the pipeline and stream progress to the browser over Server-Sent Events.",
+        "**Face the panel.** A session has five roles, and every named persona in a role weighs in: Investor (Mark Cuban, Barbara Corcoran, Kevin O’Leary), CFO (Kevin O’Leary, Warren Buffett), and Presentation Coach (Vinh Giang, Simon Sinek). A CTO panel (Jensen Huang, Elon Musk, Linus Torvalds) joins only when the pitch is for a tech product. The End User is inferred from the video and grounded in forums and reviews. Each persona scores and advises in character. Progress streams to the browser over Server-Sent Events.",
       ),
       s(
-        "**Q&A practice.** Each judge asks a follow-up, the user records a 30-second video answer, MediaPipe tracks eye contact in real time, and the judge checks whether the question was actually answered.",
+        "**Then pitch again.** After the verdict, **New pitch** clears the session so you can upload a revised video and face the panel with those notes in mind.",
       ),
       s(
-        "**Video analysis.** Pitch videos go to Google Gemini for transcript, content, delivery, and body-language analysis.",
+        "**Answer on camera.** A judge asks about something left open. The user records a short answer, capped at 30 seconds. The Presentation Coach tracks eye contact in real time with MediaPipe FaceLandmarker, and the judge checks whether the question was actually answered.",
+      ),
+      s(
+        "**Fact-check, in the same session.** Verifiable numbers and market claims are checked against live Google Search, and the judges are told which claims held up.",
       ),
     ],
     hardPart: {
       problem: s(
-        "A live demo depends on an AI model that sometimes returns **malformed JSON** and can burn through tokens fast.",
+        "A live demo depends on a model that can return **JSON wrapped in code fences** and **burn through tokens** with no warning.",
       ),
-      options: s("Trust JSON.parse and the default limits, or harden the boundary with the model."),
+      options: s(
+        "Trust JSON.parse and leave usage uncapped, or harden the boundary around the model.",
+      ),
       choice: s(
-        "Harden it. I wrote a tolerant parser that handles code fences, single quotes, trailing commas, and unquoted keys, and added token tracking with an editable cap that survives a page refresh and blocks new calls once the cap is reached.",
+        "Harden it. I strip markdown fences before parsing, validate outputs with Zod, and added token tracking with an editable cap that is stored in sessionStorage and **blocks new calls once the cap is reached**.",
       ),
     },
     results: [
+      s("**1st place of 38 teams**, Cursor Community Hackathon at SAIT, May 2026."),
       s(
-        "**1st place of 38 teams** (126 participants), Cursor Community Hackathon Calgary at SAIT.",
+        "A founder can rehearse a pitch in front of a Shark-style panel, take Q&A on camera, start a new pitch after the notes, and — in the same session — see which cited numbers held up.",
+      ),
+      s(
+        "The public repo does not ship a Gemini API key; live use needs your own key from Google AI Studio.",
       ),
     ],
-    stack: ["Next.js", "TypeScript", "Google Gemini", "Server-Sent Events", "MediaPipe"],
+    stack: ["Next.js 16", "Google Gemini", "Google Search grounding", "MediaPipe FaceLandmarker", "Tailwind", "shadcn/ui", "Zod"],
     links: [{ label: "GitHub", href: "https://github.com/xnoahwang/SharkRoom" }],
     video: {
       src: "/vids/sharkroom.mp4",
       transcript:
-        "SharkRoom helps founders practice a pitch in front of AI judges that fact-check claims. I built the AI features and the back end. Judges stream scores to the browser. The team placed first of 38. The live demo needs a Gemini API key, so the recording is the walkthrough.",
+        "SharkRoom is a pitch practice tool. Upload a video and face a panel of AI judges modeled on Shark Tank personalities. They watch the pitch and answer in their own voice, so you can see what failed to land and try again. After the verdict you can take their questions on camera, with eye-contact tracking for the Presentation Coach. The same session can also fact-check the numbers you cite. I built the back end and the AI pipeline. We placed first of 38 teams at the Cursor Community Hackathon at SAIT. The repo does not ship a Gemini key; live use needs your own, so the recording is the walkthrough.",
     },
   },
   {
