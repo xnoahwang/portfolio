@@ -1,4 +1,4 @@
-/** Project cards. One record is the only copy for the card, the drawer, and the transcript. */
+/** Project cards. One record is the only copy for the card and related UI. */
 
 import type { Segment } from "./profile";
 import { realTurn, type RealTurn } from "./realTurn";
@@ -99,7 +99,7 @@ export const projects: Project[] = [
   },
   {
     id: "ecosphere",
-    eyebrow: "Capstone · Client: SAIT GBTAC · Team of 4 · 2025–2026",
+    eyebrow: "Capstone · Client: SAIT GBTAC · CAD $2,400 ISPF grant · Team of 4 · 2025–2026",
     title: "EcoSphere",
     tagline:
       "At GBTAC, only the people who could write SQL could reach seven years of building data, so everyone else waited in line. EcoSphere turns it into interactive data visualization dashboards anyone with permission can use, plus an AI analyst that answers plain-English questions with charts.",
@@ -155,7 +155,7 @@ export const projects: Project[] = [
         "**Deployed on-premises,** as an internal system on GBTAC’s own servers rather than a hosted SaaS, and handed over with a user manual, API docs, and a troubleshooting guide. Date-range queries got about **10x faster** after the index and upgrade work.",
       ),
       s(
-        "Won a **$2,400 SAIT Innovative Student Project Fund (ISPF) grant** in a competitive round. At delivery, GBTAC staff called us a **\u201cdream team.\u201d**",
+        "Won a **CAD $2,400 SAIT Innovative Student Project Fund (ISPF) grant** in a competitive round. At delivery, GBTAC staff called us a **\u201cdream team.\u201d**",
       ),
     ],
     stack: ["React", "Material-UI", "Chart.js", "Node.js/Express", "REST API", "SQL Server", "Google Gemini", "RBAC", "Jest/Supertest"],
@@ -163,7 +163,7 @@ export const projects: Project[] = [
     video: {
       src: "/vids/ecosphere.mp4",
       transcript:
-        "At GBTAC, only staff who knew SQL could reach seven years of building data, so everyone else had to ask and wait. I built dashboards for each module, then the AI Analyst, so anyone with permission can look things up or ask in plain English, even comparing water against electricity. Gemini sees only the schema and returns a query; EcoSphere runs it locally, so the data never leaves their servers.",
+        "At GBTAC, only staff who knew SQL could reach seven years of building data, so everyone else had to ask and wait. I built dashboards for each module, then the AI Analyst, so anyone with permission can look things up or ask in plain English, even comparing water against electricity. Gemini sees only the schema and returns a query; EcoSphere runs it locally, so the data never leaves their servers. We also won a CAD $2,400 SAIT Innovative Student Project Fund grant.",
     },
   },
   {
@@ -232,7 +232,7 @@ export const projects: Project[] = [
   },
   {
     id: "sharkroom",
-    eyebrow: "Hackathon · 1st of 38 teams · Team of 2 · May 2026",
+    eyebrow: "Hackathon · 1st of 38 teams · CAD $500 prize · Team of 2 · May 2026",
     title: "SharkRoom",
     tagline:
       "Upload a pitch and rehearse the room. AI judges modeled on Shark Tank personalities watch the video and answer in their own voice — Mark Cuban with the notes he is known for, Barbara Corcoran with hers — so you can see what failed to land and adjust.",
@@ -272,7 +272,7 @@ export const projects: Project[] = [
       ),
     },
     results: [
-      s("**1st place of 38 teams**, Cursor Community Hackathon at SAIT, May 2026."),
+      s("**1st place of 38 teams**, Cursor Community Hackathon at SAIT, May 2026, with a **CAD $500 prize**."),
       s(
         "A founder can rehearse a pitch in front of a Shark-style panel, take Q&A on camera, start a new pitch after the notes, and — in the same session — see which cited numbers held up.",
       ),
@@ -285,35 +285,37 @@ export const projects: Project[] = [
     video: {
       src: "/vids/sharkroom.mp4",
       transcript:
-        "SharkRoom is a pitch practice tool. Upload a video and face a panel of AI judges modeled on Shark Tank personalities. They watch the pitch and answer in their own voice, so you can see what failed to land and try again. After the verdict you can take their questions on camera, with eye-contact tracking for the Presentation Coach. The same session can also fact-check the numbers you cite. I built the back end and the AI pipeline. We placed first of 38 teams at the Cursor Community Hackathon at SAIT. The repo does not ship a Gemini key; live use needs your own, so the recording is the walkthrough.",
+        "SharkRoom is a pitch practice tool. Upload a video and face a panel of AI judges modeled on Shark Tank personalities. They watch the pitch and answer in their own voice, so you can see what failed to land and try again. After the verdict you can take their questions on camera, with eye-contact tracking for the Presentation Coach. The same session can also fact-check the numbers you cite. I built the back end and the AI pipeline. We placed first of 38 teams at the Cursor Community Hackathon at SAIT and won a CAD $500 prize. The repo does not ship a Gemini key; live use needs your own, so the recording is the walkthrough.",
     },
   },
   {
     id: "redteam",
-    eyebrow: "Hackathon · 3rd place · CAD $1,000 prize · 2026",
+    eyebrow: "Hackathon · 3rd place · CAD $1,000 prize · Team of 3 · March 2026",
     title: "Voice-Enabled C2 System",
     tagline:
-      "One operator commands several simulated drones by voice, with a friend-or-foe check before anything moves. Built at the Red Team DefTech Hackathon.",
-    role: "UI, voice control, command parsing, drone controller, safety check, and encrypted log",
+      "One operator, one sentence, two drones — and a friend-or-foe check before anything moves. Built at the Red Team DefTech Hackathon.",
+    role: "Command screen, voice pipeline, command parser, IFF safety check, encrypted log, and pymavlink controller, on a team of three. This card lists the parts I built.",
     situation: s(
-      "At the Red Team DefTech Hackathon in Calgary, teams got a skeleton codebase on the day, with drones running in an ArduPilot SITL/Gazebo simulation over MAVLink.",
+      "At the Red Team DefTech Hackathon in Calgary, the brief was a battlefield C2 problem: one operator has to command simulated drones by voice, under time pressure, without hitting friendly forces. Organizers provided an ArduPilot SITL and Gazebo environment and pymavlink connection examples. The command system itself was ours to build.",
     ),
-    task: s("Let a single operator command **multiple drones by voice**, quickly and safely."),
+    task: s(
+      "Let a single operator command **two drones by voice**, quickly, and stop an unsafe command before it moves a vehicle.",
+    ),
     actions: [
       s(
-        "**Voice in the browser.** Web Speech API input with a wake word, multi-part commands, and an IFF confirmation step before a command runs.",
+        "**Voice in the browser.** The Web Speech API, with a wake word, multi-part commands, and a confirmation step, so speech becomes text in the browser — no model to load on our side, and no extra round-trip through our back end.",
       ),
       s(
-        "**Understanding messy speech.** A NameResolver with a 68-keyword synonym library and phonetic fixes, then a Python compound-command parser that splits one sentence into per-drone tasks, with a local LLM (Ollama) fallback for phrases the rules miss.",
+        "**Make messy speech usable.** A NameResolver, synonym and phonetic fixes, and a compound-command parser that splits one sentence into per-drone tasks, so “Alpha go here, Bravo go there” can be one command.",
       ),
       s(
-        "**Safety you can test.** An IFF (Identification Friend or Foe) safety check covered by **12 unit tests**, and an AES-256-encrypted SQLite command log.",
+        "**Friend or foe, before it flies.** An IFF check blocks engagement on friendly entities and requires confirmation for unknown or hostile ones, so a misheard name cannot become a move.",
       ),
       s(
-        "**Command screen.** A React/TypeScript UI with a map, a 3D GPS status panel, live status messages, and a command log.",
+        "**The command screen.** A React/TypeScript UI with a map, 3D GPS status, live feedback, and a command log, so the operator can see what was heard, what was parsed, and what each drone is doing.",
       ),
       s(
-        "**Drone control.** A pymavlink controller that sends the parsed commands to the simulated drones.",
+        "**From parse to the sim.** I wrote a pymavlink controller and wired it to the organizers’ SITL, including a second (Bravo) drone, so a parsed command actually flies.",
       ),
     ],
     hardPart: {
@@ -324,7 +326,7 @@ export const projects: Project[] = [
         "Send the audio to an advanced AI or high-end recognition service for better accuracy, or use the speech recognition built into the browser for the fastest response.",
       ),
       choice: s(
-        "Speed. We knew a high-end recognizer would hear more accurately, but in this scenario a slow command costs more than a misheard one. I used the browser’s built-in Web Speech API: **no model to load, no extra round-trip through our back end**, and live partial results drive the wake word and the command countdown. The synonym library and phonetic fixes cover the lower accuracy, and the IFF check still runs before anything moves.",
+        "Speed. A high-end recognizer would hear more accurately, but in this scenario a slow command costs more than a misheard one. I used the browser’s built-in Web Speech API: **no model to load, no extra round-trip through our back end**, and live partial results drive the wake word and the command countdown. The synonym library and phonetic fixes cover the lower accuracy, and the IFF check still runs before anything moves.",
       ),
     },
     results: [
@@ -333,12 +335,12 @@ export const projects: Project[] = [
       ),
       s("**3rd place**, with a **CAD $1,000 prize**."),
     ],
-    stack: ["React", "TypeScript", "Python", "Web Speech API", "pymavlink", "SQLite"],
-    links: [{ label: "GitHub", href: "https://github.com/felix101930/Kinetic_RedTeamHack" }],
+    stack: ["React", "TypeScript", "Python", "FastAPI", "Web Speech API", "pymavlink", "SQLite"],
+    links: [{ label: "GitHub", href: "https://github.com/felix101930/Kinetic_RedTeamHack/tree/xw" }],
     video: {
       src: "/vids/redteam.mp4",
       transcript:
-        "At the Red Team DefTech Hackathon, one operator commands several simulated drones by voice. The use case was a battlefield with unreliable networks, where every second matters, so we chose the browser’s built-in speech recognition for the fastest response over a more accurate but slower service, and covered the accuracy gap with a synonym library and phonetic fixes. A parser splits one sentence into tasks for each drone, and a friend-or-foe check runs before anything moves. Ours was the only demo where one voice command sent two drones on different tasks at the same time. We placed third and won a CAD $1,000 prize.",
+        "At the Red Team DefTech Hackathon, one operator commands two simulated drones by voice. The use case was a battlefield with unreliable networks, where every second matters, so I used the browser’s built-in speech recognition for the fastest response over a more accurate but slower service, and covered the accuracy gap with a synonym library and phonetic fixes. A parser splits one sentence into tasks for each drone, and a friend-or-foe check runs before anything moves. I also wrote the pymavlink controller that sends those commands to the organizers’ simulation. Ours was the only demo where one voice command sent two drones on different tasks at the same time. We placed third and won a CAD $1,000 prize.",
     },
   },
 ];

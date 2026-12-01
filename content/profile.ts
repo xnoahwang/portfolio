@@ -20,19 +20,19 @@ export const profile = {
         label: "Real client",
         text: [
           {
-            text: "Key developer and technical architect on EcoSphere for SAIT’s Green Building Technology Access Centre: 7+ years of building data, queries about ",
+            text: "Key developer and technical architect on EcoSphere for SAIT’s Green Building Technology Access Centre: queries about ",
           },
           { text: "10x faster", strong: true },
-          { text: ", and a client team that called us a \u201cdream team.\u201d" },
+          { text: " across 7+ years of the client’s building data, and a client team that called us a \u201cdream team.\u201d" },
         ],
       },
       {
         label: "Hackathons",
         text: [
           { text: "1st of 38 teams", strong: true },
-          { text: " at the Cursor Community Hackathon Calgary, and " },
+          { text: " at the Cursor Community Hackathon at SAIT, and " },
           { text: "3rd place", strong: true },
-          { text: " with a CAD $1,000 prize at the Red Team DefTech Hackathon." },
+          { text: " at the Red Team DefTech Hackathon." },
         ],
       },
     ] as { label: string; text: Segment[] }[],

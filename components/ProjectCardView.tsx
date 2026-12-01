@@ -1,4 +1,4 @@
-/** Interactive project card: collapsed to the tagline, with Show more / Show less for the rest. */
+/** Interactive project card: tagline and action links stay visible; Show more reveals the rest. */
 
 "use client";
 
@@ -28,6 +28,7 @@ export function ProjectCardView({ project, hasVideo }: { project: Project; hasVi
   const moreRef = useRef<HTMLButtonElement>(null);
   const focusMoreAfterCollapse = useRef(false);
   const panelId = `${project.id}-details`;
+  const hasActions = hasVideo || Boolean(project.realTurn) || project.links.length > 0;
 
   useEffect(() => {
     if (!open && focusMoreAfterCollapse.current) {
@@ -42,11 +43,33 @@ export function ProjectCardView({ project, hasVideo }: { project: Project; hasVi
         <p className="meta">{project.eyebrow}</p>
         <h3>{project.title}</h3>
         <p className="body tagline">{project.tagline}</p>
+        {hasActions ? (
+          <div className="row">
+            {hasVideo ? (
+              <Walkthrough
+                title={project.title}
+                src={project.video.src}
+              />
+            ) : null}
+            {project.realTurn ? <RealTurn turn={project.realTurn} /> : null}
+            {project.links.map((link) => (
+              <a
+                key={link.href}
+                className="pill"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        ) : null}
         {open ? null : (
           <button
             ref={moreRef}
             type="button"
-            className="pill project-toggle"
+            className="project-toggle"
             aria-expanded={false}
             aria-controls={panelId}
             aria-label={`Show more about ${project.title}`}
@@ -97,29 +120,9 @@ export function ProjectCardView({ project, hasVideo }: { project: Project; hasVi
           ))}
         </ul>
         {project.flow ? <Flow steps={project.flow} /> : null}
-        <div className="row">
-          <Walkthrough
-            title={project.title}
-            src={project.video.src}
-            hasVideo={hasVideo}
-            transcript={project.video.transcript}
-          />
-          {project.realTurn ? <RealTurn turn={project.realTurn} /> : null}
-          {project.links.map((link) => (
-            <a
-              key={link.href}
-              className="pill"
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
         <button
           type="button"
-          className="pill project-toggle"
+          className="project-toggle"
           aria-expanded={true}
           aria-controls={panelId}
           aria-label={`Show less about ${project.title}`}

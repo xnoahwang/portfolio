@@ -1,18 +1,16 @@
-/** Walkthrough button. Opens the side drawer: the video when it exists, otherwise a placeholder, plus the transcript. */
+/** Demo video button. Opens a centered dialog with the video when the file exists. */
 
 "use client";
 
 import { useState } from "react";
-import { WalkthroughDrawer } from "./WalkthroughDrawer";
+import { VideoModal } from "./VideoModal";
 
 type Props = {
   title: string;
   src: string;
-  hasVideo: boolean;
-  transcript: string;
 };
 
-export function Walkthrough({ title, src, hasVideo, transcript }: Props) {
+export function Walkthrough({ title, src }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -20,17 +18,15 @@ export function Walkthrough({ title, src, hasVideo, transcript }: Props) {
         className="pill"
         type="button"
         aria-haspopup="dialog"
-        aria-label={`Walkthrough: ${title}`}
+        aria-label={`Demo video: ${title}`}
         onClick={() => setOpen(true)}
       >
-        Walkthrough
+        Demo video
       </button>
-      <WalkthroughDrawer
+      <VideoModal
         open={open}
         title={title}
         src={src}
-        hasVideo={hasVideo}
-        transcript={transcript}
         onClose={() => setOpen(false)}
       />
     </>

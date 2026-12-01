@@ -96,7 +96,7 @@ a.pill {
   gap: 4px 14px;
   position: sticky;
   top: 0;
-  /* Above page content, below the walkthrough drawer (z-index 20). */
+  /* Above page content, below open dialogs (z-index 20). */
   z-index: 10;
   /* Full-bleed bar: cancel the 16px shell gutter on each side. */
   margin: 20px -16px 0;
@@ -597,24 +597,6 @@ html.drawer-open {
 .subfields + .body {
   margin-top: 20px;
 }
-.drawer-video {
-  width: 100%;
-  margin: 16px 0;
-  background: var(--card);
-  border-radius: 8px;
-}
-.drawer-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  margin: 16px 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--mute);
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
-}
 @keyframes slide-in {
   from {
     transform: translateX(100%);
@@ -623,8 +605,65 @@ html.drawer-open {
     transform: translateX(0);
   }
 }
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.video-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overscroll-behavior: contain;
+}
+.video-modal-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+  touch-action: none;
+}
+.video-modal {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1280px);
+  max-height: 100%;
+  overflow: auto;
+  padding: 16px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  animation: fade-in 180ms linear;
+}
+.video-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.video-modal-title {
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.video-modal-player {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+  border-radius: 8px;
+}
 @media (prefers-reduced-motion: reduce) {
-  .drawer {
+  .drawer,
+  .video-modal {
     animation: none;
   }
   html {
@@ -729,6 +768,19 @@ html.drawer-open {
 }
 .project-toggle {
   align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.project-toggle:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 .project-head .project-toggle {
   margin-top: 8px;

@@ -5,7 +5,7 @@ import path from "node:path";
 import type { Project } from "@/content/projects";
 import { ProjectCardView } from "./ProjectCardView";
 
-/** Runs at build time (static export). Without the file, the drawer shows a placeholder instead of a player. */
+/** Runs at build time (static export). Without the file, the Demo video button is hidden. */
 function hasFile(src: string) {
   return existsSync(path.join(process.cwd(), "public", src));
 }
