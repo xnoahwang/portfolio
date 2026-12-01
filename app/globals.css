@@ -545,7 +545,7 @@ html.drawer-open {
   top: 0;
   right: 0;
   height: 100%;
-  /* Both drawers share one width: 36rem leaves ~528px of text, about 70 characters per line. */
+  /* See a real turn drawer width: 36rem leaves ~528px of text, about 70 characters per line. */
   width: min(100%, 36rem);
   overflow: auto;
   overscroll-behavior: contain;
