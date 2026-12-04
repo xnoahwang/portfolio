@@ -171,48 +171,48 @@ export const projects: Project[] = [
     eyebrow: "Open source · Solo · 2026",
     title: "cursor-prime",
     tagline:
-      "Most AI coding agents start by changing files. This one starts with a plan: the agent writes what it will do, waits for a literal GO, then proves the work with a Delta Report. One install and one User Rules paste, and every project follows it.",
-    role: "Solo author of a global Cursor settings package. Andrej Karpathy’s LLM coding guidance was the starting point; I then screened and fused ideas from other coding skills, keeping only what earned a place, and bundled that as Plan Gate, slash commands, a Windows installer, and a one-time User Rules paste",
+      "Most AI coding agents open the files and start editing. This one writes the plan and waits. You type GO, or the wrong turn never gets written. One install, and every project on the machine follows that.",
+    role: "Solo author. I started from Andrej Karpathy’s LLM coding guidance, kept only the pieces of other coding skills that earned a place, and shipped the result as one Cursor plugin and a Windows installer.",
     situation: s(
-      "AI coding agents often **open the files first**. They edit before the direction is agreed, drift into adjacent refactors, and report **“done” with no test or build output to check**. By the time you see the wrong turn, the credits are already spent, and you are left reading every diff to find out what changed.",
+      "AI coding agents **open the files first**. The direction is still unsettled, and they are already editing. They wander into a refactor you did not ask for, then report **“done”** with no test or build you can re-run. The credits are spent. What changed is a diff you now have to read.",
     ),
     task: s(
-      "Give every project on the machine the same plan-first, prove-your-work discipline, after one install and one User Rules paste, not a setup step in each repo.",
+      "Make every project on the machine plan first and prove the work, from a single install.",
     ),
     actions: [
       s(
-        "**Plan Gate.** On a non-trivial task the agent writes a plan and waits for a literal GO before it changes any code, so a wrong direction is caught before tokens go into the wrong implementation.",
+        "**It waits.** On anything beyond a typo, the agent writes the plan and stops. Nothing on disk changes until you type the word `GO`. A wrong direction ends there, before a file is touched.",
       ),
       s(
-        "**Delta Report.** Each of those tasks ends with the files changed, anything done off-plan, and the exact verify output, so drift shows up without reading every diff.",
+        "**Then it shows its work.** You get the files that changed, anything that left the plan, and the exact command output. The drift is visible without reading the whole diff.",
       ),
       s(
-        "**A capped fix-and-retry loop.** After GO, the agent fixes and re-runs a hard verifier — a test, a lint, or a build — and stops at a cap (default 8), so a failing check cannot burn credits in a silent retry spiral. `/plan`, `/verify`, and `/loop` are there when you want to force the gate, audit the work, or run that loop on demand.",
+        "**A failing check cannot run all night.** After `GO`, a red test, lint, or build is fixed and run again, up to 8 times, then it stops. “Keep fixing until the tests pass” and `/iterate` are the same skill. `/plan` and `/verify` are there when you want the gate, or an audit, by name.",
       ),
       s(
-        "**Started from Karpathy, then screened and fused.** Andrej Karpathy’s LLM coding guidance was the starting point: surgical changes, simplicity first, and verifiable goals. I then tested ideas from other skills and kept only what fit: from obra/superpowers, an optional design check, workflow-scale task breakdown, and `/debug`; from mattpocock/skills, optional `/grill` and shared context; from ponytail, the least-new-code ladder only, not its hooks or commands; and from Cloudflare, a security-audit skill that installs when missing and runs only when asked. The rest was left out.",
+        "**Cut until it earned a place.** Karpathy’s rules are the base: small diffs, the simplest thing that works, and a result you can re-run. What stayed from the other repos is a design check and `/debug` (superpowers), `/grill` (mattpocock), the least-new-code ladder only (ponytail), a security audit that runs only when you ask (Cloudflare), and six sentences on plain prose and on tests a caller can see (pstack). The hooks, the mandatory test-first suites, and the slash-only plugins stayed out.",
       ),
       s(
-        "**One install, one paste.** `install.ps1` places the global slash commands and copies the rules to the clipboard. Cursor has no file API for User Rules, so a one-time paste under Customize → Rules → User is still required; after that, every project follows them. `uninstall.ps1` removes only what the manifest recorded.",
+        "**One install, every folder.** `install.ps1` writes a local plugin whose rules load in every project. Reload the window, open a new chat, and “Plan this first” is enough. An older User Rules paste still sitting there loads those rules a second time, so that paste comes out. `uninstall.ps1` removes only the files it wrote down.",
       ),
     ],
     hardPart: {
       problem: s(
-        "Cursor has **no reliable global rules file** — a known limitation — so rules saved in one folder are not guaranteed to load in the next project.",
+        "Cursor has **no reliable global rules file**. A rule that loads in this folder can be missing in the next one.",
       ),
       options: s(
-        "Copy the same rules into every repo, or write a global rules file and hope each Cursor version picks it up.",
+        "Paste the same text into User Rules by hand, and paste it again after every change. Or ship a plugin Cursor already loads in every project.",
       ),
       choice: s(
-        "Neither on its own. The reliable path is a **one-time User Rules paste**: Cursor has no file API for that, so the installer copies the text to the clipboard and still asks you to paste. Global slash commands, which do load reliably, are installed by the script, and a global rules file is written only as a best effort. **Install alone does not turn the rules on.**",
+        "**The plugin.** One install writes it. After a window reload and a new chat, the rules are on, including in a folder you create tomorrow. A leftover paste loads them twice. **The install is what turns them on.**",
       ),
     },
     results: [
       s(
-        "**One setup for the whole machine.** Run `install.ps1`, paste User Rules once, and every project — including new ones — follows the same Plan Gate. `uninstall.ps1` removes only what the manifest recorded.",
+        "**The wrong turn stops at GO.** One install, one reload, one new chat, and a project you create tomorrow follows the same gate.",
       ),
       s(
-        "**I use it on real work.** Calgary School Map was built under it, and I used it in a timed technical assessment.",
+        "**I already work this way.** Calgary School Map was built under it. So was a timed technical assessment.",
       ),
     ],
     stack: ["PowerShell", "Markdown"],
