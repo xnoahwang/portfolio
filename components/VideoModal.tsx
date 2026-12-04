@@ -1,50 +1,28 @@
-/** Centered video dialog. Esc and the backdrop close it. The page behind it is frozen. */
+/** Centered video dialog. Tab stays inside. Esc and the backdrop close it, and the page behind it is frozen. */
 
 "use client";
 
-import { useEffect, useRef } from "react";
-
-function lockPageScroll() {
-  const root = document.documentElement;
-  const y = window.scrollY;
-  root.classList.add("drawer-open");
-  return () => {
-    root.classList.remove("drawer-open");
-    if (window.scrollY !== y) window.scrollTo({ top: y, behavior: "instant" });
-  };
-}
+import { useRef, type RefObject } from "react";
+import { useDialog } from "./useDialog";
 
 type Props = {
   open: boolean;
   title: string;
   src: string;
   onClose: () => void;
+  /** Button that opened the dialog. Focus returns here after close. */
+  returnFocusRef: RefObject<HTMLButtonElement | null>;
 };
 
-export function VideoModal({ open, title, src, onClose }: Props) {
+export function VideoModal({ open, title, src, onClose, returnFocusRef }: Props) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open, onClose]);
-
-  useEffect(() => {
-    if (!open) return;
-    return lockPageScroll();
-  }, [open]);
+  useDialog({ open, onClose, returnFocusRef, panelRef: rootRef, closeRef });
 
   if (!open) return null;
 
   return (
-    <div className="video-modal-root">
+    <div className="video-modal-root" ref={rootRef}>
       <button className="video-modal-scrim" type="button" aria-label="Close video" onClick={onClose} />
       <div className="video-modal" role="dialog" aria-modal="true" aria-label={`Demo video: ${title}`}>
         <header className="video-modal-head">

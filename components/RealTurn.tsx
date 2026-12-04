@@ -3,7 +3,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { RealTurn as RealTurnData } from "@/content/realTurn";
 import { Drawer } from "./Drawer";
 import { Field } from "./Field";
@@ -21,9 +21,16 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export function RealTurn({ turn }: { turn: RealTurnData }) {
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <button className="pill" type="button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <button
+        ref={buttonRef}
+        className="pill"
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+      >
         See a real turn
       </button>
       <Drawer
@@ -32,6 +39,7 @@ export function RealTurn({ turn }: { turn: RealTurnData }) {
         title={turn.title}
         label={`Real turn: ${turn.title}`}
         closeLabel="Close real turn"
+        returnFocusRef={buttonRef}
         onClose={() => setOpen(false)}
       >
         <div className="drawer-body">

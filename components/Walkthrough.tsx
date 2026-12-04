@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { VideoModal } from "./VideoModal";
 
 type Props = {
@@ -12,9 +12,11 @@ type Props = {
 
 export function Walkthrough({ title, src }: Props) {
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   return (
     <>
       <button
+        ref={buttonRef}
         className="pill"
         type="button"
         aria-haspopup="dialog"
@@ -27,6 +29,7 @@ export function Walkthrough({ title, src }: Props) {
         open={open}
         title={title}
         src={src}
+        returnFocusRef={buttonRef}
         onClose={() => setOpen(false)}
       />
     </>

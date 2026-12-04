@@ -121,7 +121,7 @@ export const projects: Project[] = [
         "**The AI never sees the data.** The database is far too large and must stay on-site, so I send Google Gemini only the database schema (table names and structure) and the question, and Gemini returns a SQL query and a chart spec as JSON. EcoSphere runs the query locally and draws the chart, and the schema the model sees is limited to the modules the user is allowed to access.",
       ),
       s(
-        "**Cut 900+ tables to 29.** With GBTAC staff, I narrowed the database to the **29 tables actually in use**, migrated the cleaned data into SQL Server with row counts checked against the source, indexed the time and sensor columns for query performance, and moved to SQL Server 2025, with a rollback script for every index change.",
+        "**Cut 900+ tables to 29.** With GBTAC staff, I narrowed the database to the **29 tables actually in use**, migrated the cleaned data into SQL Server with row counts checked against the source, indexed the time and sensor columns for query performance on SQL Server 2025, with a rollback script for every index change.",
       ),
       s(
         "**Forecasts that know how much data they have.** Sensors go quiet for days, so I built a **4-tier time-series forecast** that picks the best method the data supports: Holt-Winters with two years of data at 70%+ completeness, then a seasonal weighted model, then a trend line, then a 7-day moving average. Each forecast shows its confidence and a warning when it falls back, and with too little data it says so instead of guessing.",
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     ],
     hardPart: {
       problem: s(
-        "We built on current versions, but **GBTAC runs SQL Server 2014**, and its IT security **blocked esbuild.exe**, which our Vite dev server needs to start. The app had to run on their machine, not ours.",
+        "We built it on **SQL Server 2025**, but at deploy time **GBTAC’s machine was SQL Server 2014**, and its IT security **blocked esbuild.exe**, which our Vite dev server needs to start. The app had to run on their machine, not ours.",
       ),
       options: s(
         "Ask the client to upgrade its server and relax its security policy, or change our app to fit the environment it already has.",
